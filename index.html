@@ -46,7 +46,7 @@ footer{margin:44px 0 20px;text-align:center;font-size:.75rem;color:#77777c}
    ==================================================================== */
 var TRACK = {
   META_PIXEL_ID: "1172896305129606",
-  GA4_ID: "",
+  GA4_ID: "G-YK1QCZRWF6",
   GTM_ID: "",
   TIKTOK_PIXEL_ID: "",
   CAPI_URL: ""
@@ -78,7 +78,7 @@ function trkEtapa(nome){
   if (TRK_FEITO[nome]) return;
   TRK_FEITO[nome] = 1;
   try { if (window.fbq) fbq("trackCustom", nome, trkUtm({})); } catch(e) {}
-  try { if (window.gtag) gtag("event", nome, {}); } catch(e) {}
+  try { if (window.gtag) gtag("event", nome, trkUtm({})); } catch(e) {}
   try { if (window.dataLayer && TRACK.GTM_ID) dataLayer.push({event: nome}); } catch(e) {}
 }
 
@@ -167,8 +167,8 @@ function trkLead(botao){
   var id = "lead_" + Date.now() + "_" + Math.random().toString(36).slice(2,8);   // mesmo ID no Pixel e na CAPI evita contar 2x
   var extra = trkUtm({content_name: "grupo_whatsapp", content_category: botao});
   try { if (window.fbq) fbq("track", "Lead", extra, {eventID: id}); } catch(e) {}
-  try { if (window.gtag) gtag("event", "generate_lead", {method: "whatsapp", button: botao, transport_type: "beacon"}); } catch(e) {}
-  try { if (window.dataLayer) dataLayer.push({event: "lead_whatsapp", button: botao, event_id: id}); } catch(e) {}
+  try { if (window.gtag) gtag("event", "generate_lead", trkUtm({method: "whatsapp", button: botao, transport_type: "beacon"})); } catch(e) {}
+  try { if (window.dataLayer && TRACK.GTM_ID) dataLayer.push({event: "lead_whatsapp", button: botao, event_id: id}); } catch(e) {}
   try { if (window.ttq) ttq.track("Contact", {content_name: "grupo_whatsapp"}, {event_id: id}); } catch(e) {}
   if (TRACK.CAPI_URL) {
     var corpo = JSON.stringify({
